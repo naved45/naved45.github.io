@@ -95,4 +95,3 @@ Shorter syntax: `(a, b) => a + b`. They have no own `this` (they use the surroun
 
 ## Author
 Naved - GitHub: [naved45](https://github.com/naved45)
-"# naved45.github.io" 
