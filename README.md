@@ -62,7 +62,36 @@ Added tasks (button and Enter), tried an empty task, completed/un-completed, rem
 ## Key concepts
 DOM, event listeners, event delegation, ES6 (`const`/`let`, `textContent`), dynamic UI, CSS variables, CSS 3D transforms.
 
+## Interview questions
+**1. How do you select elements in the DOM?**
+`getElementById`, `querySelector` (first match, CSS selector), `querySelectorAll` (all matches), `getElementsByClassName`. This project uses `getElementById` and `querySelector`/`querySelectorAll`.
+
+**2. What are event listeners?**
+Functions registered with `element.addEventListener("click", fn)` that run when that event happens. Several listeners can be added to one element, and they can be removed with `removeEventListener`.
+
+**3. Explain event delegation.**
+Attach one listener to a parent and use `event.target` to find which child was clicked. It works because events bubble up. Benefit: fewer listeners, and it works for elements added later. Used here on the task `<ul>`.
+
+**4. How do you prevent default behavior in JS?**
+`event.preventDefault()`. Here it stops the form from reloading the page on submit. (Different from `stopPropagation()`, which stops bubbling.)
+
+**5. Difference between var, let and const?**
+`var` is function-scoped, hoisted as `undefined`, and can be redeclared. `let` is block-scoped, can be reassigned, and is in the temporal dead zone before its declaration. `const` is block-scoped and cannot be reassigned (objects/arrays declared with it can still be mutated).
+
+**6. How do bubbling and capturing work?**
+An event travels in three phases: capturing (window down to the target), target, then bubbling (target back up to window). Listeners run in the bubbling phase by default; pass `true` (or `{ capture: true }`) as the third argument to listen during capturing.
+
+**7. How do you add and remove classes?**
+`el.classList.add("x")`, `el.classList.remove("x")`, `el.classList.toggle("x")`, `el.classList.contains("x")`. This project toggles `completed`.
+
+**8. What is a closure?**
+A function that remembers the variables from the scope where it was created, even after that outer function has finished. Example: a counter function returning an inner function that increments a private `count`.
+
+**9. Explain arrow functions.**
+Shorter syntax: `(a, b) => a + b`. They have no own `this` (they use the surrounding one), no `arguments` object, and cannot be used as constructors.
+
+**10. Difference between == and ===?**
+`==` compares after type coercion (`"5" == 5` is `true`). `===` compares value and type with no coercion (`"5" === 5` is `false`). Prefer `===`.
 
 ## Author
 Naved - GitHub: [naved45](https://github.com/naved45)
-"# todo-list-app-vanilla-js" 
